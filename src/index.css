@@ -13,13 +13,13 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 全局样式 */
+/* Global styles */
 body {
   overflow-x: hidden;
   background-color: #f8fafc;
 }
 
-/* 自定义滚动条 */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -38,12 +38,12 @@ body {
   background-color: rgba(148, 163, 184, 0.8);
 }
 
-/* 深色模式 */
+/* Dark mode */
 .dark {
   color-scheme: dark;
 }
 
-/* 动画效果 */
+/* Animation effects */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

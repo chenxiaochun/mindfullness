@@ -1,13 +1,13 @@
 /**
- * IndexedDB服务，用于存储和管理正念应用的数据
+ * IndexedDB service for storing and managing mindfulness app data
  */
 
-// 定义数据模型
+// Define data models
 export interface MeditationRecord {
   id?: number;
   date: Date;
-  duration: number; // 单位：分钟
-  type: string; // 'meditation' 或 'breathing'
+  duration: number; // Unit: minutes
+  type: string; // 'meditation' or 'breathing'
   courseId?: number;
   courseName?: string;
 }
@@ -18,13 +18,13 @@ export interface StreakData {
   lastPracticeDate: Date;
 }
 
-// IndexedDB服务类
+// IndexedDB service class
 class IDBService {
   private dbName = 'mindfulnessApp';
   private dbVersion = 1;
   private db: IDBDatabase | null = null;
 
-  // 初始化数据库
+  // Initialize database
   async init(): Promise<void> {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(this.dbName, this.dbVersion);
@@ -32,7 +32,7 @@ class IDBService {
       request.onupgradeneeded = (event) => {
         const db = (event.target as IDBOpenDBRequest).result;
         
-        // 创建冥想记录存储
+        // Create meditation record store
         if (!db.objectStoreNames.contains('meditationRecords')) {
           const store = db.createObjectStore('meditationRecords', { 
             keyPath: 'id',
@@ -42,7 +42,7 @@ class IDBService {
           store.createIndex('type', 'type', { unique: false });
         }
 
-        // 创建连续练习记录存储
+        // Create streak record store
         if (!db.objectStoreNames.contains('streakData')) {
           const store = db.createObjectStore('streakData', { 
             keyPath: 'id',
@@ -62,7 +62,7 @@ class IDBService {
     });
   }
 
-  // 获取数据库连接
+  // Get database connection
   private getDB(): IDBDatabase {
     if (!this.db) {
       throw new Error('IndexedDB not initialized');
@@ -70,7 +70,7 @@ class IDBService {
     return this.db;
   }
 
-  // 添加冥想记录
+  // Add meditation record
   async addMeditationRecord(record: Omit<MeditationRecord, 'id'>): Promise<number> {
     await this.init();
     return new Promise((resolve, reject) => {
@@ -88,7 +88,7 @@ class IDBService {
     });
   }
 
-  // 获取所有冥想记录
+  // Get all meditation records
   async getAllMeditationRecords(): Promise<MeditationRecord[]> {
     await this.init();
     return new Promise((resolve, reject) => {
@@ -106,7 +106,7 @@ class IDBService {
     });
   }
 
-  // 获取指定日期范围的冥想记录
+  // Get meditation records by date range
   async getMeditationRecordsByDateRange(startDate: Date, endDate: Date): Promise<MeditationRecord[]> {
     await this.init();
     return new Promise((resolve, reject) => {
@@ -125,7 +125,7 @@ class IDBService {
     });
   }
 
-  // 获取连续练习数据
+  // Get streak data
   async getStreakData(): Promise<StreakData> {
     await this.init();
     return new Promise((resolve, reject) => {
@@ -135,7 +135,7 @@ class IDBService {
 
       request.onsuccess = () => {
         const result = request.result as StreakData[];
-        // 如果没有数据，返回默认值
+        // If no data, return default values
         if (result.length === 0) {
           resolve({
             current: 0,
@@ -153,18 +153,18 @@ class IDBService {
     });
   }
 
-  // 更新连续练习数据
+  // Update streak data
   async updateStreakData(streakData: StreakData): Promise<void> {
     await this.init();
     return new Promise((resolve, reject) => {
       const transaction = this.getDB().transaction(['streakData'], 'readwrite');
       const store = transaction.objectStore('streakData');
       
-      // 先清空旧数据
+      // Clear old data first
       const clearRequest = store.clear();
       
       clearRequest.onsuccess = () => {
-        // 添加新数据
+        // Add new data
         const addRequest = store.add(streakData);
         
         addRequest.onsuccess = () => {
@@ -182,13 +182,13 @@ class IDBService {
     });
   }
 
-  // 计算本周的冥想统计
+  // Calculate weekly meditation statistics
   async getWeeklyStatistics(): Promise<{
     totalMinutes: number;
     daysPracticed: number;
     completionRate: number;
   }> {
-    // 获取本周的开始和结束日期
+    // Get start and end dates of current week
     const now = new Date();
     const startOfWeek = new Date(now);
     startOfWeek.setDate(now.getDate() - now.getDay());
@@ -198,13 +198,13 @@ class IDBService {
     endOfWeek.setDate(startOfWeek.getDate() + 6);
     endOfWeek.setHours(23, 59, 59, 999);
     
-    // 获取本周的所有记录
+    // Get all records for the current week
     const records = await this.getMeditationRecordsByDateRange(startOfWeek, endOfWeek);
     
-    // 计算统计数据
+    // Calculate statistics
     const totalMinutes = records.reduce((sum, record) => sum + record.duration, 0);
     
-    // 计算练习的天数（去重）
+    // Calculate days practiced (deduplicated)
     const practicedDays = new Set(
       records.map(record => {
         const date = new Date(record.date);
@@ -212,7 +212,7 @@ class IDBService {
       })
     ).size;
     
-    // 计算完成率（基于7天）
+    // Calculate completion rate (based on 7 days)
     const completionRate = Math.round((practicedDays / 7) * 100);
     
     return {
@@ -222,21 +222,21 @@ class IDBService {
     };
   }
 
-  // 获取月度统计
+  // Get monthly statistics
   async getMonthlyStatistics(): Promise<{
     totalMinutes: number;
     practiceCount: number;
     averageMinutes: number;
   }> {
-    // 获取本月的开始和结束日期
+    // Get start and end dates of current month
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59, 999);
     
-    // 获取本月的所有记录
+    // Get all records for current month
     const records = await this.getMeditationRecordsByDateRange(startOfMonth, endOfMonth);
     
-    // 计算统计数据
+    // Calculate statistics data
     const totalMinutes = records.reduce((sum, record) => sum + record.duration, 0);
     const practiceCount = records.length;
     const averageMinutes = practiceCount > 0 ? Math.round(totalMinutes / practiceCount) : 0;
@@ -249,5 +249,5 @@ class IDBService {
   }
 }
 
-// 导出单例实例
+// Export singleton instance
 export const idbService = new IDBService();

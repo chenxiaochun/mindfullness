@@ -15,7 +15,7 @@ interface MeditationPracticeProps {
   onClose: () => void;
 }
 
-// 将持续时间字符串转换为分钟数
+// Convert duration string to minutes
 const durationToMinutes = (duration: string): number => {
   const match = duration.match(/(\d+)/);
   return match ? parseInt(match[1], 10) : 10;
@@ -28,42 +28,42 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
   const timerRef = useRef<number | null>(null);
   const totalSeconds = durationToMinutes(course.duration) * 60;
   
-  // 格式化时间显示
+  // Format time display
   const formatTime = (seconds: number): string => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
   
-  // 处理播放/暂停
+  // Handle play/pause
   const togglePlayPause = () => {
     setIsPlaying(!isPlaying);
   };
   
-  // 处理静音切换
+  // Handle mute toggle
   const toggleMute = () => {
     setIsMuted(!isMuted);
   };
   
-  // 处理跳过（提前结束）
+  // Handle skip (end early)
   const handleSkip = async () => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
     
-    // 计算实际练习时间
+    // Calculate actual practice time
     const practiceTimeInMinutes = Math.round((totalSeconds - remainingTime) / 60);
     
-    // 如果练习时间太短，不保存记录
+    // If practice time is too short, do not save record
     if (practiceTimeInMinutes < 1) {
-      toast.info("练习时间太短，未保存记录");
+      toast.info("Practice time too short, record not saved");
       onClose();
       return;
     }
     
     try {
-      // 保存练习记录
+      // Save practice record
       await idbService.addMeditationRecord({
         date: new Date(),
         duration: practiceTimeInMinutes,
@@ -72,18 +72,18 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
         courseName: course.title
       });
       
-      // 更新连续练习数据
+      // Update streak data
       await updateStreak();
       
-      toast.success(`恭喜您完成了 ${practiceTimeInMinutes} 分钟的冥想练习！`);
+      toast.success(`Congratulations on completing ${practiceTimeInMinutes} minutes of meditation practice!`);
       onClose();
     } catch (error) {
-      console.error("保存练习记录失败:", error);
-      toast.error("保存练习记录失败，请重试");
+      console.error("Failed to save practice record:", error);
+      toast.error("Failed to save practice record, please try again");
     }
   };
   
-  // 更新连续练习数据
+  // Update streak data
   const updateStreak = async () => {
     try {
       const streakData = await idbService.getStreakData();
@@ -93,50 +93,50 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
       const lastPracticeDate = new Date(streakData.lastPracticeDate);
       lastPracticeDate.setHours(0, 0, 0, 0);
       
-      // 计算日期差（以天为单位）
+      // Calculate date difference (in days)
       const dayDiff = Math.floor((today.getTime() - lastPracticeDate.getTime()) / (1000 * 60 * 60 * 24));
       
       let newCurrentStreak = streakData.current;
       
-      // 如果是连续的一天
+      // If it's a consecutive day
       if (dayDiff === 1) {
         newCurrentStreak++;
       }
-      // 如果是同一天（可能重复练习）
+      // If it's the same day (possible repeated practice)
       else if (dayDiff === 0) {
-        // 保持当前连续天数不变
+        // Keep current streak unchanged
       }
-      // 如果中断了
+      // If there's an interruption
       else {
         newCurrentStreak = 1;
       }
       
-      // 更新最佳连续天数
+      // Update best streak
       const newBestStreak = Math.max(newCurrentStreak, streakData.best);
       
-      // 保存更新后的连续练习数据
+      // Save updated streak data
       await idbService.updateStreakData({
         current: newCurrentStreak,
         best: newBestStreak,
         lastPracticeDate: today
       });
     } catch (error) {
-      console.error("更新连续练习数据失败:", error);
+      console.error("Failed to update streak data:", error);
     }
   };
   
-  // 计时器逻辑
+  // Timer logic
   useEffect(() => {
     if (isPlaying && remainingTime > 0) {
       timerRef.current = setInterval(() => {
         setRemainingTime((prevTime) => {
           if (prevTime <= 1) {
-            // 计时结束
+            // Timer ended
             if (timerRef.current) {
               clearInterval(timerRef.current);
               timerRef.current = null;
             }
-            handleSkip(); // 自动保存记录
+            handleSkip(); // Auto save record
             return 0;
           }
           return prevTime - 1;
@@ -147,7 +147,7 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
       timerRef.current = null;
     }
     
-    // 清理函数
+    // Cleanup function
     return () => {
       if (timerRef.current) {
         clearInterval(timerRef.current);
@@ -155,7 +155,7 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
     };
   }, [isPlaying, remainingTime]);
   
-  // 计算进度百分比
+  // Calculate progress percentage
   const progressPercentage = ((totalSeconds - remainingTime) / totalSeconds) * 100;
   
   return (
@@ -167,7 +167,7 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
         transition={{ duration: 0.3 }}
         className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl"
       >
-        {/* 顶部关闭按钮 */}
+        {/* Top close button */}
         <button 
           onClick={onClose}
           className="absolute top-4 right-4 z-10 p-2 bg-black/20 text-white rounded-full backdrop-blur-sm hover:bg-black/30 transition-colors"
@@ -175,7 +175,7 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
           <X size={20} />
         </button>
         
-        {/* 背景图片 */}
+        {/* Background image */}
         <div className="h-48 relative">
           <img 
             src={course.image} 
@@ -184,16 +184,16 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
           
-          {/* 课程信息 */}
+          {/* Course information */}
           <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
             <h2 className="text-2xl font-bold mb-1">{course.title}</h2>
             <p className="text-sm text-gray-200">{course.description}</p>
           </div>
         </div>
         
-        {/* 计时器和控制区域 */}
+        {/* Timer and control area */}
         <div className="p-6">
-          {/* 进度条 */}
+          {/* Progress bar */}
           <div className="h-1 bg-slate-200 dark:bg-slate-700 rounded-full mb-8 overflow-hidden">
             <motion.div 
               initial={{ width: 0 }}
@@ -203,7 +203,7 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
             />
           </div>
           
-          {/* 计时器显示 */}
+          {/* Timer display */}
           <div className="flex justify-center mb-8">
             <motion.div 
               initial={{ scale: 1 }}
@@ -215,7 +215,7 @@ export default function MeditationPractice({ course, onClose }: MeditationPracti
             </motion.div>
           </div>
           
-          {/* 控制按钮 */}
+          {/* Control buttons */}
           <div className="flex justify-center items-center gap-8">
             <button 
               onClick={toggleMute}

@@ -5,10 +5,10 @@ import { AuthContext } from '@/contexts/authContext';
 import { useTheme } from "@/hooks/useTheme";
 
 export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(true); // 默认登录状态用于展示
+  const [isAuthenticated, setIsAuthenticated] = useState(true); // Default login state for demonstration
   const { theme } = useTheme();
 
-  // 应用主题
+  // Apply theme
   useEffect(() => {
     document.documentElement.classList.remove('light', 'dark');
     document.documentElement.classList.add(theme);

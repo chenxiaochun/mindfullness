@@ -1,21 +1,21 @@
-# 
+# Mindfulness App
 
-项目编号: 7552788182925656383
+Project ID: 7552788182925656383
 
-本项目是由 [网站开发专家](https://space.coze.cn/) 创建.
+This project was created by [Website Development Expert](https://space.coze.cn/).
 
-[**项目地址**](https://space.coze.cn/task/7552788182925656383)
+[**Project Link**](https://space.coze.cn/task/7552788182925656383)
 
-## 本地开发
+## Local Development
 
-### 环境准备
+### Environment Setup
 
-- 安装 [Node.js](https://nodejs.org/en)
-- 安装 [pnpm](https://pnpm.io/installation)
+- Install [Node.js](https://nodejs.org/en)
+- Install [pnpm](https://pnpm.io/installation)
 
-### 操作步骤
+### Steps
 
-- 安装依赖
+- Install dependencies
 
 ```sh
 pnpm install
