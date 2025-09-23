@@ -5,7 +5,8 @@ import { Toaster } from 'sonner';
 import App from "./App.tsx";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!;
+createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
       <App />
