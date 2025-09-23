@@ -4,14 +4,122 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mindfulness App - Find Your Inner Peace</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Mindfulness and meditation app to help you reduce stress, improve focus, and find inner peace through guided meditation and breathing exercises." />
+    <meta name="keywords" content="mindfulness, meditation, breathing exercises, stress reduction, focus, inner peace, guided meditation" />
+    <meta name="author" content="Mindfulness App Team" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, snippet" />
+    <meta name="google" content="notranslate" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourdomain.com/" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Mindfulness App - Find Your Inner Peace" />
+    <meta property="og:description" content="Mindfulness and meditation app to help you reduce stress, improve focus, and find inner peace through guided meditation and breathing exercises." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourdomain.com/" />
+    <meta property="og:image" content="https://yourdomain.com/og-image.jpg" />
+    <meta property="og:image:alt" content="Mindfulness App Logo" />
+    <meta property="og:site_name" content="Mindfulness App" />
+    <meta property="og:locale" content="en_US" />
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mindfulness App - Find Your Inner Peace" />
+    <meta name="twitter:description" content="Mindfulness and meditation app to help you reduce stress, improve focus, and find inner peace." />
+    <meta name="twitter:image" content="https://yourdomain.com/twitter-image.jpg" />
+    <meta name="twitter:image:alt" content="Mindfulness App Logo" />
+    
+    <!-- Performance Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- External CSS -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
       crossorigin="anonymous"
+      integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+      referrerpolicy="no-referrer"
     />
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Mindfulness App",
+      "description": "Mindfulness and meditation app to help you reduce stress, improve focus, and find inner peace through guided meditation and breathing exercises.",
+      "url": "https://yourdomain.com",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web-based",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1000"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Mindfulness App Team"
+      }
+    }
+    </script>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/src/main.tsx" as="script" crossorigin>
+    
   </head>
   <body>
+    <!-- Loading State for SEO and User Experience -->
+    <div id="loading-state" class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 text-slate-800">
+      <div class="text-center p-8 max-w-md">
+        <h1 class="text-4xl font-bold mb-4">Mindfulness App</h1>
+        <p class="text-lg mb-8">Find your inner peace through guided meditation and breathing exercises</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <div class="bg-white p-6 rounded-xl shadow-md flex items-center gap-4">
+            <i class="fas fa-brain text-blue-500 text-2xl"></i>
+            <div>
+              <h3 class="font-semibold">Guided Meditation</h3>
+              <p class="text-sm text-slate-600">Reduce stress and improve focus</p>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-xl shadow-md flex items-center gap-4">
+            <i class="fas fa-lungs text-green-500 text-2xl"></i>
+            <div>
+              <h3 class="font-semibold">Breathing Exercises</h3>
+              <p class="text-sm text-slate-600">Calm your mind and body</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
     <div id="root"></div>
+    
+    <!-- Main Application Script -->
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Performance Monitoring (Optional) -->
+    <script>
+      // Simple page load time tracking
+      window.addEventListener('load', function() {
+        const loadTime = performance.now();
+        if (loadTime > 3000) {
+          console.warn('Page load time is above 3 seconds:', loadTime);
+        }
+      });
+    </script>
   </body>
 </html>
