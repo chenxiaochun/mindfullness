@@ -1,6 +1,9 @@
 import Home from "@/pages/Home";
 import MeditationPractice from "@/pages/MeditationPractice";
 import BreathingExercise from "@/pages/BreathingExercise";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
+import HelpCenter from "@/pages/HelpCenter";
 import { useState, useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { AuthContext } from '@/contexts/authContext';
@@ -78,11 +81,14 @@ export default function App() {
       value={{ isAuthenticated, setIsAuthenticated, logout }}
     >
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/meditation" element={<MeditationPracticePage />} />
-        <Route path="/breathing" element={<BreathingExercisePage />} />
-        <Route path="*" element={<div className="text-center text-xl mt-10">Page not found</div>} />
-      </Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/meditation" element={<MeditationPracticePage />} />
+          <Route path="/breathing" element={<BreathingExercisePage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/help-center" element={<HelpCenter />} />
+          <Route path="*" element={<div className="text-center text-xl mt-10">Page not found</div>} />
+        </Routes>
     </AuthContext.Provider>
   );
 }

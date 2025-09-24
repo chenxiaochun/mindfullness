@@ -520,9 +520,9 @@ export default function MindfulnessApp() {
         <div className="container mx-auto max-w-4xl flex justify-between items-center text-sm text-slate-500 dark:text-slate-400">
           <div>© 2025 Mindfulness App</div>
           <div className="flex gap-4">
-            <a href="#" className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Help Center</a>
+            <a href="/privacy-policy" className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Privacy Policy</a>
+            <a href="/terms-of-service" className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Terms of Service</a>
+            <a href="/help-center" className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors">Help Center</a>
           </div>
         </div>
       </footer>
